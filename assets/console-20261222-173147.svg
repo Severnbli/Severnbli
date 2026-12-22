@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="314" viewBox="0 0 588 314">
+<style>
+.t{font-family:'Courier New',Courier,monospace;font-size:15px;fill:#a8c8ff}
+.m{fill:#3d8bff;font-weight:700}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cur{animation:blink 1.1s steps(1) infinite}
+@keyframes hide{to{opacity:0}}
+@keyframes reveal{to{opacity:1}}
+.idle{animation:hide 30s step-end forwards}
+.message{opacity:0;animation:reveal 30s step-end forwards}
+</style>
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" fill-opacity=".35"/></pattern></defs>
+<rect x="1.5" y="1.5" width="585" height="311" fill="#0a0a0a" stroke="#3d8bff" stroke-width="3"/>
+<rect x="7" y="7" width="574" height="300" fill="none" stroke="#3d8bff" stroke-width="1"/>
+<rect x="7" y="7" width="574" height="28" fill="#3d8bff"/>
+<text x="294.0" y="26" text-anchor="middle" class="t" style="fill:#0a0a0a;font-weight:700">severnbli@github: ~</text>
+<text x="24" y="70" class="t" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan>cat stats.txt</text>
+<text x="24" y="92" class="t" xml:space="preserve">contributions ...... 12572</text>
+<text x="24" y="114" class="t" xml:space="preserve">current streak ..... 23 days</text>
+<text x="24" y="136" class="t" xml:space="preserve">longest streak ..... 60 days</text>
+<text x="24" y="158" class="t" xml:space="preserve">commits (1y) ....... 10085</text>
+<text x="24" y="180" class="t" xml:space="preserve">pull requests ...... 162</text>
+<text x="24" y="202" class="t" xml:space="preserve">issues ............. 38</text>
+<text x="24" y="224" class="t" xml:space="preserve">stars .............. 3</text>
+<text x="24" y="246" class="t" xml:space="preserve">repositories ....... 20</text>
+<text x="24" y="290" class="t idle" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan><tspan class="m cur">&#9608;</tspan></text>
+<text x="24" y="290" class="t message" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan>you still here? congratulations! :]<tspan class="m cur">&#9608;</tspan></text>
+<rect x="1.5" y="1.5" width="585" height="311" fill="url(#scan)"/>
+</svg>
