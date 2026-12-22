@@ -15,14 +15,14 @@
 <rect x="7" y="7" width="574" height="28" fill="#3d8bff"/>
 <text x="294.0" y="26" text-anchor="middle" class="t" style="fill:#0a0a0a;font-weight:700">severnbli@github: ~</text>
 <text x="24" y="70" class="t" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan>cat stats.txt</text>
-<text x="24" y="92" class="t" xml:space="preserve">contributions ...... 12572</text>
-<text x="24" y="114" class="t" xml:space="preserve">current streak ..... 23 days</text>
+<text x="24" y="92" class="t" xml:space="preserve">contributions ...... 13938</text>
+<text x="24" y="114" class="t" xml:space="preserve">current streak ..... 8 days</text>
 <text x="24" y="136" class="t" xml:space="preserve">longest streak ..... 60 days</text>
-<text x="24" y="158" class="t" xml:space="preserve">commits (1y) ....... 10085</text>
-<text x="24" y="180" class="t" xml:space="preserve">pull requests ...... 162</text>
-<text x="24" y="202" class="t" xml:space="preserve">issues ............. 38</text>
+<text x="24" y="158" class="t" xml:space="preserve">commits (1y) ....... 10005</text>
+<text x="24" y="180" class="t" xml:space="preserve">pull requests ...... 219</text>
+<text x="24" y="202" class="t" xml:space="preserve">issues ............. 42</text>
 <text x="24" y="224" class="t" xml:space="preserve">stars .............. 3</text>
-<text x="24" y="246" class="t" xml:space="preserve">repositories ....... 20</text>
+<text x="24" y="246" class="t" xml:space="preserve">repositories ....... 22</text>
 <text x="24" y="290" class="t idle" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan><tspan class="m cur">&#9608;</tspan></text>
 <text x="24" y="290" class="t message" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan>you still here? congratulations! :]<tspan class="m cur">&#9608;</tspan></text>
 <rect x="1.5" y="1.5" width="585" height="311" fill="url(#scan)"/>
