@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="264" viewBox="0 0 588 264">
+<style>
+.t{font-family:'Courier New',Courier,monospace;font-size:12px;fill:#a8c8ff}
+.m{fill:#3d8bff;font-weight:700}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cur{animation:blink 1.1s steps(1) infinite}
+@keyframes typing{to{width:252.0px}}
+@keyframes erasing{from{width:252.0px}to{width:0}}
+@keyframes moving{to{transform:translateX(252.0px)}}
+@keyframes returning{from{transform:translateX(252.0px)}to{transform:translateX(0)}}
+.typing{animation:typing 3s steps(35,end) 40s forwards,erasing 2s steps(35,end) 45s forwards}
+.moving{animation:moving 3s steps(35,end) 40s forwards,returning 2s steps(35,end) 45s forwards}
+</style>
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" fill-opacity=".35"/></pattern></defs>
+<rect x="1.5" y="1.5" width="585" height="261" fill="#0a0a0a" stroke="#3d8bff" stroke-width="3"/>
+<rect x="7" y="7" width="574" height="250" fill="none" stroke="#3d8bff" stroke-width="1"/>
+<rect x="7" y="7" width="574" height="28" fill="#3d8bff"/>
+<text x="294.0" y="26" text-anchor="middle" class="t" style="fill:#0a0a0a;font-weight:700">severnbli@github: ~</text>
+<text x="24" y="60" class="t" xml:space="preserve"><tspan class="m">severnbli@github:~$ </tspan>cat stats.txt</text>
+<text x="24" y="78" class="t" xml:space="preserve">contributions ...... 13938</text>
+<text x="24" y="96" class="t" xml:space="preserve">current streak ..... 8 days</text>
+<text x="24" y="114" class="t" xml:space="preserve">longest streak ..... 60 days</text>
+<text x="24" y="132" class="t" xml:space="preserve">commits (1y) ....... 10005</text>
+<text x="24" y="150" class="t" xml:space="preserve">pull requests ...... 219</text>
+<text x="24" y="168" class="t" xml:space="preserve">issues ............. 42</text>
+<text x="24" y="186" class="t" xml:space="preserve">stars .............. 3</text>
+<text x="24" y="204" class="t" xml:space="preserve">repositories ....... 22</text>
+<defs><clipPath id="typed"><rect class="typing" x="168.0" y="228" width="0" height="18"/></clipPath></defs>
+<text x="24" y="240" class="t m" xml:space="preserve" textLength="144.0" lengthAdjust="spacingAndGlyphs">severnbli@github:~$ </text>
+<text x="168.0" y="240" class="t" clip-path="url(#typed)" textLength="252.0" lengthAdjust="spacingAndGlyphs">you still here? congratulations! :]</text>
+<g class="moving"><text x="168.0" y="240" class="t m cur">&#9608;</text></g>
+<rect x="1.5" y="1.5" width="585" height="261" fill="url(#scan)"/>
+</svg>

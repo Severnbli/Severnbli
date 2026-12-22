@@ -1,4 +1,4 @@
-"""Draw the profile stats and welcome cards into assets/<card>-<datetime>.svg.
+"""Draw the profile stats and website button into assets/<card>-<datetime>.svg.
 
 Needs GITHUB_TOKEN in the environment (GraphQL API).
 """
@@ -28,12 +28,12 @@ THEMES = [
     ("#ff5a3d", "#ffc0b0"),  # Saturday: red
     ("#ff3d9e", "#ffb0d8"),  # Sunday: pink
 ]
-COLS = 60
-FONT, CHAR_W, LINE_H = 15, 9, 22
-PAD_X, TOP = 24, 70
+CARD_WIDTH = 588
+FONT, CHAR_W, LINE_H = 12, 7.2, 18
+PAD_X, TOP = 24, 60
 MESSAGE = "you still here? congratulations! :]"
-MESSAGE_DELAY_S = 30
-WELCOME = "Welcome to severnbli.dev!"
+MESSAGE_DELAY_S = 40
+TYPE_S, HOLD_S, ERASE_S = 3, 2, 2
 
 QUERY = """
 query($login: String!) {
@@ -122,7 +122,7 @@ def stats_lines(user, total, current, longest):
 
 
 def render_terminal(h, main, text, title, body, css):
-    w = PAD_X * 2 + COLS * CHAR_W
+    w = CARD_WIDTH
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <style>
 .t{{font-family:'Courier New',Courier,monospace;font-size:{FONT}px;fill:{text}}}
@@ -149,32 +149,39 @@ def render(lines, main, text):
         for i, line in enumerate(lines, start=1)
     )
     prompt_y = TOP + LINE_H * (len(lines) + 2)
-    css = f"""@keyframes hide{{to{{opacity:0}}}}
-@keyframes reveal{{to{{opacity:1}}}}
-.idle{{animation:hide {MESSAGE_DELAY_S}s step-end forwards}}
-.message{{opacity:0;animation:reveal {MESSAGE_DELAY_S}s step-end forwards}}"""
+    prompt_width = round(len(PROMPT) * CHAR_W, 2)
+    message_x = PAD_X + prompt_width
+    message_width = round(len(MESSAGE) * CHAR_W, 2)
+    erase_at = MESSAGE_DELAY_S + TYPE_S + HOLD_S
+    steps = f"steps({len(MESSAGE)},end)"
+    typing = f"{TYPE_S}s {steps} {MESSAGE_DELAY_S}s forwards"
+    erasing = f"{ERASE_S}s {steps} {erase_at}s forwards"
+    css = f"""@keyframes typing{{to{{width:{message_width}px}}}}
+@keyframes erasing{{from{{width:{message_width}px}}to{{width:0}}}}
+@keyframes moving{{to{{transform:translateX({message_width}px)}}}}
+@keyframes returning{{from{{transform:translateX({message_width}px)}}to{{transform:translateX(0)}}}}
+.typing{{animation:typing {typing},erasing {erasing}}}
+.moving{{animation:moving {typing},returning {erasing}}}"""
     body = f"""<text x="{PAD_X}" y="{TOP}" class="t" xml:space="preserve"><tspan class="m">{escape(PROMPT)}</tspan>cat stats.txt</text>
 {rows}
-<text x="{PAD_X}" y="{prompt_y}" class="t idle" xml:space="preserve"><tspan class="m">{escape(PROMPT)}</tspan><tspan class="m cur">&#9608;</tspan></text>
-<text x="{PAD_X}" y="{prompt_y}" class="t message" xml:space="preserve"><tspan class="m">{escape(PROMPT)}</tspan>{escape(MESSAGE)}<tspan class="m cur">&#9608;</tspan></text>"""
+<defs><clipPath id="typed"><rect class="typing" x="{message_x}" y="{prompt_y - FONT}" width="0" height="{LINE_H}"/></clipPath></defs>
+<text x="{PAD_X}" y="{prompt_y}" class="t m" xml:space="preserve" textLength="{prompt_width}" lengthAdjust="spacingAndGlyphs">{escape(PROMPT)}</text>
+<text x="{message_x}" y="{prompt_y}" class="t" clip-path="url(#typed)" textLength="{message_width}" lengthAdjust="spacingAndGlyphs">{escape(MESSAGE)}</text>
+<g class="moving"><text x="{message_x}" y="{prompt_y}" class="t m cur">&#9608;</text></g>"""
     return render_terminal(h, main, text, "severnbli@github: ~", body, css)
 
 
-def render_welcome(main, text):
-    prompt_width = len(PROMPT) * CHAR_W
-    message_x = PAD_X + prompt_width
-    message_width = len(WELCOME) * CHAR_W
-    timing = f"2s steps({len(WELCOME)},end) forwards"
-    css = f"""@keyframes typing{{from{{width:0}}to{{width:{message_width}px}}}}
-@keyframes moving{{from{{transform:translateX(0)}}to{{transform:translateX({message_width}px)}}}}
-.typing{{animation:typing {timing}}}
-.moving{{animation:moving {timing}}}"""
-    body = f"""<defs><clipPath id="typed"><rect class="typing" x="{message_x}" y="{TOP - FONT}" width="{message_width}" height="{LINE_H}"/></clipPath></defs>
-<text x="{PAD_X}" y="{TOP}" class="t m" xml:space="preserve" textLength="{prompt_width}" lengthAdjust="spacingAndGlyphs">{escape(PROMPT)}</text>
-<text x="{message_x}" y="{TOP}" class="t" clip-path="url(#typed)" textLength="{message_width}" lengthAdjust="spacingAndGlyphs">{escape(WELCOME)}</text>
-<g class="moving"><text x="{message_x}" y="{TOP}" class="t m cur">&#9608;</text></g>
-<text x="{PAD_X}" y="{TOP + LINE_H}" class="t">Click to visit my website.</text>"""
-    return render_terminal(TOP + LINE_H + 24, main, text, "severnbli.dev", body, css)
+def render_website(main, text):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40">
+<style>
+@keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
+.outline{{animation:pulse 2.4s ease-in-out infinite}}
+</style>
+<rect x="1" y="1" width="178" height="38" rx="6" fill="{BG}" stroke="{main}" stroke-width="2"/>
+<rect x="4" y="4" width="172" height="32" rx="3" fill="none" stroke="{main}" class="outline"/>
+<text x="90" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="{FONT}" font-weight="700" fill="{text}">Visit my website</text>
+</svg>
+"""
 
 
 def main():
@@ -186,7 +193,7 @@ def main():
     main_color, text_color = THEMES[now.weekday()]
     cards = {
         "console": render(lines, main_color, text_color),
-        "welcome": render_welcome(main_color, text_color),
+        "website": render_website(main_color, text_color),
     }
     with open(README) as f:
         readme = f.read()
