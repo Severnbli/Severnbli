@@ -172,14 +172,14 @@ def render(lines, main, text):
 
 
 def render_website(main, text):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="40" viewBox="0 0 {CARD_WIDTH} 40">
 <style>
 @keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
 .outline{{animation:pulse 2.4s ease-in-out infinite}}
 </style>
-<rect x="1" y="1" width="178" height="38" rx="6" fill="{BG}" stroke="{main}" stroke-width="2"/>
-<rect x="4" y="4" width="172" height="32" rx="3" fill="none" stroke="{main}" class="outline"/>
-<text x="90" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="{FONT}" font-weight="700" fill="{text}">Visit my website</text>
+<rect x="1" y="1" width="{CARD_WIDTH - 2}" height="38" rx="6" fill="{BG}" stroke="{main}" stroke-width="2"/>
+<rect x="4" y="4" width="{CARD_WIDTH - 8}" height="32" rx="3" fill="none" stroke="{main}" class="outline"/>
+<text x="{CARD_WIDTH / 2}" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="{FONT}" font-weight="700" fill="{text}">Visit my website</text>
 </svg>
 """
 
