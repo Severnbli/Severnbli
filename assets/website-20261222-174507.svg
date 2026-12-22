@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="40" viewBox="0 0 588 40">
+<style>
+@keyframes tap{0%,25%,75%,100%{transform:translateY(3px)}46%,54%{transform:translateY(-2px) scale(.93)}}
+@keyframes border-click{0%,25%,75%,100%{stroke:#3d8bff}46%,54%{stroke:#a8c8ff}}
+.hand{transform-box:fill-box;transform-origin:center;animation:tap 4s ease-in-out infinite}
+.border{animation:border-click 4s ease-in-out infinite}
+</style>
+<rect class="border" x="1" y="1" width="586" height="38" fill="#0a0a0a" stroke="#3d8bff" stroke-width="2"/>
+<rect class="border" x="4" y="4" width="580" height="32" fill="none" stroke="#3d8bff"/>
+<text x="294.0" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="11" font-weight="700" fill="#a8c8ff">Click to visit website</text>
+<g transform="translate(378.6 8)">
+  <path class="hand" d="M5 11V3a2 2 0 0 1 4 0v7l1.5-1a1.8 1.8 0 0 1 2.5 1l1-.5a1.8 1.8 0 0 1 2.5 1.5l.5 6-2 4H7l-4.5-7a2 2 0 0 1 2.5-3Z" fill="#a8c8ff" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg>

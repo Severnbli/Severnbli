@@ -29,7 +29,7 @@ THEMES = [
     ("#ff3d9e", "#ffb0d8"),  # Sunday: pink
 ]
 CARD_WIDTH = 588
-FONT, CHAR_W, LINE_H = 12, 7.2, 18
+FONT, CHAR_W, LINE_H = 11, 6.6, 18
 PAD_X, TOP = 24, 60
 MESSAGE = "you still here? congratulations! :]"
 MESSAGE_DELAY_S = 40
@@ -172,14 +172,21 @@ def render(lines, main, text):
 
 
 def render_website(main, text):
+    label = "Click to visit website"
+    hand_x = CARD_WIDTH / 2 + len(label) * CHAR_W / 2 + 12
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="40" viewBox="0 0 {CARD_WIDTH} 40">
 <style>
-@keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
-.outline{{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes tap{{0%,25%,75%,100%{{transform:translateY(3px)}}46%,54%{{transform:translateY(-2px) scale(.93)}}}}
+@keyframes border-click{{0%,25%,75%,100%{{stroke:{main}}}46%,54%{{stroke:{text}}}}}
+.hand{{transform-box:fill-box;transform-origin:center;animation:tap 4s ease-in-out infinite}}
+.border{{animation:border-click 4s ease-in-out infinite}}
 </style>
-<rect x="1" y="1" width="{CARD_WIDTH - 2}" height="38" rx="6" fill="{BG}" stroke="{main}" stroke-width="2"/>
-<rect x="4" y="4" width="{CARD_WIDTH - 8}" height="32" rx="3" fill="none" stroke="{main}" class="outline"/>
-<text x="{CARD_WIDTH / 2}" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="{FONT}" font-weight="700" fill="{text}">Visit my website</text>
+<rect class="border" x="1" y="1" width="{CARD_WIDTH - 2}" height="38" fill="{BG}" stroke="{main}" stroke-width="2"/>
+<rect class="border" x="4" y="4" width="{CARD_WIDTH - 8}" height="32" fill="none" stroke="{main}"/>
+<text x="{CARD_WIDTH / 2}" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="{FONT}" font-weight="700" fill="{text}">{label}</text>
+<g transform="translate({hand_x} 8)">
+  <path class="hand" d="M5 11V3a2 2 0 0 1 4 0v7l1.5-1a1.8 1.8 0 0 1 2.5 1l1-.5a1.8 1.8 0 0 1 2.5 1.5l.5 6-2 4H7l-4.5-7a2 2 0 0 1 2.5-3Z" fill="{text}" stroke="{BG}" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
 </svg>
 """
 
