@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="588" height="40" viewBox="0 0 588 40">
-<style>
-@keyframes border-click{0%,25%,75%,100%{stroke:#00c8a0}46%,54%{stroke:#a0f0dc}}
-.border{animation:border-click 4s ease-in-out infinite}
-</style>
-<rect class="border" x="1" y="1" width="586" height="38" fill="#0a0a0a" stroke="#00c8a0" stroke-width="2"/>
-<rect class="border" x="4" y="4" width="580" height="32" fill="none" stroke="#00c8a0"/>
-<text x="294.0" y="24" text-anchor="middle" font-family="'Courier New',Courier,monospace" font-size="11" font-weight="700" fill="#a0f0dc">Click to visit website</text>
-</svg>
