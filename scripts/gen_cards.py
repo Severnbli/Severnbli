@@ -172,7 +172,7 @@ def render(lines, main, text):
 
 
 def render_website(main, text):
-    label = "Click to visit website"
+    label = "WEBSITE"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="40" viewBox="0 0 {CARD_WIDTH} 40">
 <style>
 @keyframes border-click{{0%,25%,75%,100%{{stroke:{main}}}46%,54%{{stroke:{text}}}}}
